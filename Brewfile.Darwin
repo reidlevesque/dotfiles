@@ -110,6 +110,7 @@ brew "mike-engel/jwt-cli/jwt-cli"
 cask "ai-cli/ai-pim-utils/ai-pim-utils"
 cask "gcloud-cli"
 cask "ghostty"
+cask "p4"
 cask "docker/tap/sbx"
 cask "terraform-linters/tap/tflint", trusted: true
 
