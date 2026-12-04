@@ -25,6 +25,7 @@ readonly CODEX_SYSTEM_CONFIG="/etc/codex/config.toml"
 EXTERNAL_SKILLS=(
   "simple-english|$HOME/dev/github/AminBlg/SimpleEnglish|skills/simple-english|"
   "bro|$HOME/dev/github/cursor/plugins|pstack/skills/bro|"
+  "subspace-room|$HOME/dev/gitlab-master/rlevesque/paseo-subspace|skills/subspace-room|scripts/install.sh"
 )
 EXTERNAL_SKILL_COLLECTIONS=(
   "nvidia-lpu-skills|$HOME/dev/github/nvidia-lpu/skills|skills"
