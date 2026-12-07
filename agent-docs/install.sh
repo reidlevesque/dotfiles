@@ -372,6 +372,62 @@ remove_disabled_external_skill_links() {
   done
 }
 
+# Generate an installed copy so the viewer address stays out of source clones.
+write_skill_with_viewer_origin() (
+  local source="$1"
+  local destination="$2"
+  local origin="$3"
+  local temporary
+
+  temporary="$(mktemp "${destination}.XXXXXX")"
+  trap 'rm -f "$temporary"' EXIT
+  # Replace the previous local section when the installer runs again.
+  awk '
+    /^## Subspace links$/ { skip = 1; next }
+    /^## / { skip = 0 }
+    skip { next }
+    /^$/ { blanks++; next }
+    {
+      while (blanks > 0) { print ""; blanks-- }
+      print
+    }
+  ' "$source" > "$temporary"
+  printf '\n## Subspace links\n\n%s\n' \
+    "When presenting a Subspace room link to the user or including one in a handoff briefing, replace any local URL origin (scheme, host and port) with \`$origin\`. Preserve the path, query string and fragment. A room viewer link has the form \`$origin/rooms/NAME/view\`." \
+    >> "$temporary"
+  mv -f "$temporary" "$destination"
+)
+
+install_subspace_viewer_links() {
+  local source="$1"
+  local config="$HOME/.config/paseo-subspace/viewer-origin"
+  local installed="$HOME/.agents/skills/subspace-room"
+  local handoff="$HOME/.agents/skills/paseo-handoff/SKILL.md"
+  local origin
+
+  if [[ ! -f "$config" ]]; then
+    return 0
+  fi
+  origin="$(cat "$config")"
+  origin="${origin%/}"
+  if [[ ! "$origin" =~ ^https://[a-zA-Z0-9.-]+(:[0-9]+)?$ ]]; then
+    printf '%s must contain an HTTPS origin without a path.\n' "$config" >&2
+    return 1
+  fi
+
+  if [[ -L "$installed" ]]; then
+    rm "$installed"
+  fi
+  mkdir -p "$installed"
+  write_skill_with_viewer_origin "$source/SKILL.md" "$installed/SKILL.md" "$origin"
+  link_skill subspace-room "$installed" "$HOME/.codex/skills"
+  link_skill subspace-room "$installed" "$HOME/.claude/skills"
+
+  if [[ -f "$handoff" ]]; then
+    write_skill_with_viewer_origin "$handoff" "$handoff" "$origin"
+  fi
+}
+
 install_external_skills() {
   local entry
   local name
@@ -398,6 +454,9 @@ install_external_skills() {
 
     link_skill_to_agent_tools "$name" "$skill_path"
     run_skill_install_command "$name" "$repo_path" "$install_command"
+    if [[ "$name" = subspace-room ]]; then
+      install_subspace_viewer_links "$skill_path"
+    fi
   done
 
   install_external_skill_collections

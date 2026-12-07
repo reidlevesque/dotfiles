@@ -44,6 +44,11 @@ Current skills:
 - `nvidia-lpu/skills`: all skills under `/home/rlevesque/dev/github/nvidia-lpu/skills/skills`
   except `claude-review-gate`
 
+If this machine has a browser-facing Subspace address, put its HTTPS origin
+in `~/.config/paseo-subspace/viewer-origin` on one line. The installer reads
+it after the Subspace install command and adds the link guidance to the
+installed Subspace and Paseo handoff skills.
+
 ## Usage
 
 Type `/` in Claude Code to see available commands.
