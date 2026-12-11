@@ -6,12 +6,11 @@ Initialize a new Go project with mise tooling and best practices.
 `/init-go-project [project-name]`
 
 ## Process:
-1. Pin the Go version with `mise use go@<version>`
-2. Install golangci-lint and task with `mise use` if they aren't already available
-3. Initialize the Go module, taking the module path from the repository's git remote (ask if there is none)
-4. Create basic project structure
-5. Set up golangci-lint configuration
-6. Create basic Taskfile.yml for common tasks
+1. Pin Go, golangci-lint and task with `mise use --pin go@latest golangci-lint task`, which writes exact versions to `mise.toml`
+2. Initialize the Go module, taking the module path from the repository's git remote (ask if there is none)
+3. Create basic project structure
+4. Set up golangci-lint configuration
+5. Create basic Taskfile.yml for common tasks
 
 ## Examples:
 - `/init-go-project my-cli-tool`

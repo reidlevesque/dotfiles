@@ -11,7 +11,7 @@
 
 ```bash
 # Pin tools for the project (writes mise.toml)
-mise use go@latest golangci-lint task
+mise use --pin go@latest golangci-lint task
 
 # Initialize Go module, using the path from the git remote
 go mod init <module-path>
