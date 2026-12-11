@@ -1,5 +1,15 @@
+[user]
+	# Refuse to commit unless an includeIf below (or ~/.gitconfig.local) sets an identity.
+	useConfigOnly = true
 [init]
+	defaultBranch = main
 #	templatedir = ~/.dotfiles/git/templates
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[rerere]
+	enabled = true
 [alias]
     co = checkout
     sw = switch
