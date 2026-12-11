@@ -1,41 +1,18 @@
 # Check
 
-Perform comprehensive code quality and security checks.
+Run the project's checks and fix what they report.
 
-## Primary Task
+Find the project's own entry points first, in this order: a `Taskfile.yml` or
+`Makefile` check target, Bake targets, the CI configuration, then package
+scripts. Run those.
 
-Run `npm run check` (or project-specific check command) and resolve any resulting errors.
+If the project defines none, use the standard tools for each language present:
 
-## Scope
+- Go: `gofmt -l`, `go vet ./...`, `golangci-lint run`
+- Rust: `cargo fmt --check`, `cargo clippy --all-targets`
+- Shell: `shellcheck`
+- Nix: `nix flake check`
 
-Fix only what the checks report. Don't commit or change version numbers during this process.
-
-## Common Checks Include
-
-1. **Linting**: Code style and syntax errors
-2. **Type Checking**: TypeScript/Flow type errors
-3. **Unit Tests**: Failing test cases
-4. **Security Scan**: Vulnerability detection
-5. **Code Formatting**: Style consistency
-6. **Build Verification**: Compilation errors
-
-## Process
-
-1. Run the check command
-2. Analyze output for errors and warnings
-3. Fix issues in priority order:
-   - Build-breaking errors first
-   - Test failures
-   - Linting errors
-   - Warnings
-4. Re-run checks after each fix
-5. Continue until all checks pass
-
-## For Different Project Types
-
-- **JavaScript/TypeScript**: `npm run check`, `eslint`, `prettier`, `tsc`
-- **Python**: `black`, `isort`, `flake8`, `mypy`
-- **Rust**: `cargo check`, `cargo clippy`
-- **Go**: `go fmt`, `go vet`, `golangci-lint`
-- **Zig**: `zig fmt`, `zig test`
-- **Shell**: `shellcheck`
+Fix only what the checks report, formatting fixes included. Don't commit or
+change version numbers during this process. Re-run the failing check after
+each fix until everything passes.
