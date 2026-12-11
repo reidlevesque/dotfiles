@@ -1,12 +1,12 @@
 # Commit
 
-Create well-formatted commits with conventional commit messages (only feat, fix or chore)
+Create well-formatted commits with Conventional Commits messages
 
 ## Features
 
 - Runs pre-commit checks by default (lint, build, generate docs)
 - Automatically stages files if none are staged
-- Uses conventional commit format with descriptive emojis
+- Uses Conventional Commits format
 - Suggests splitting commits for different concerns
 
 ## Usage
@@ -16,9 +16,7 @@ Create well-formatted commits with conventional commit messages (only feat, fix 
 
 ## Commit Types
 
-- feat: New features
-- fix: Bug fixes
-- chore: Tooling, configuration, maintenance
+Use Conventional Commits types (`feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `chore`, and so on).
 
 ## Process
 
