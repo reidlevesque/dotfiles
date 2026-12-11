@@ -107,4 +107,3 @@ git pull
 - [ ] Add install.sh to sleepwatcher
 - [ ] Add install.sh to iterm
 - [ ] Add install.sh to KeyBindings
-- [ ] Review lox's git setup
