@@ -110,6 +110,7 @@ brew "hashicorp/tap/terraform", trusted: true
 brew "mike-engel/jwt-cli/jwt-cli"
 
 cask "ai-cli/ai-pim-utils/ai-pim-utils"
+cask "devin-cli"
 cask "gcloud-cli"
 cask "ghostty"
 cask "p4"
