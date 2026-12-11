@@ -23,6 +23,13 @@ Host devcontainer
   Port 23348
   HostKeyAlias devcontainer
 
+Host pcs-login
+  User rlevesque
+  IdentityFile ~/.ssh/id_ed25519
+  UserKnownHostsFile /dev/null
+  StrictHostKeyChecking no
+  ProxyCommand sh -c 'export AWS_PROFILE=lpu-dev-ci-design AWS_REGION=us-west-2; id=$(aws ec2 describe-instances --filters Name=tag:pcs-node-group,Values=login Name=instance-state-name,Values=running --query "Reservations[0].Instances[0].InstanceId" --output text) && aws ec2-instance-connect send-ssh-public-key --instance-id "$id" --instance-os-user %r --ssh-public-key file://$HOME/.ssh/id_ed25519.pub --query Success --output text >&2 && exec aws ssm start-session --target "$id" --document-name AWS-StartSSHSession --parameters portNumber=%p'
+
 Host *
   Compression yes
   AddKeysToAgent no
