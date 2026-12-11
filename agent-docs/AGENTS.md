@@ -2,7 +2,7 @@
 
 ## Task naming
 
-At the start of each new task, use `list_projects` for the project display name and `set_thread_title` for `<project display name>: <short topic>`. Start both parts lowercase, keep the topic concise, and preserve user-supplied titles.
+When `list_projects` and `set_thread_title` are available, at the start of each new task use `list_projects` for the project display name and `set_thread_title` for `<project display name>: <short topic>`. Start both parts lowercase, keep the topic concise, and preserve user-supplied titles.
 
 ## Commands and CLIs
 
@@ -40,7 +40,7 @@ Verify live config before using the older Autonomous Rex crew (`rex-crew.target`
 
 ## Latency and tools
 
-- Use medium reasoning for routine work, maximum for the hardest quality-first work, and faster models for search, collection, and mechanical work.
+- When starting subagents, set medium effort for routine work and maximum for the hardest quality-first work, and use a faster model for search, collection, and mechanical work.
 - Use up to three subagents by default. Only the root agent can authorise recursive delegation. Give subagents self-contained briefs and minimal history. Cap collection responses at 2,000 tokens unless you need more evidence.
 - Parallelise independent reads where supported. Use native file tools, `rg`, `fd`, and `jq` locally. Use a non-login shell unless the command needs profile initialisation.
 - Narrow remote time ranges, fields, and result limits. Cap remote status reads at 60 seconds with the CLI timeout or `timeout 60s`. Check auth or service health before retrying. Stop after two timeouts on a route. Start interactive auth only in an attended call.
