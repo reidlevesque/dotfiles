@@ -17,4 +17,7 @@ if command -v brew >/dev/null 2>&1 && brew list --cask codex >/dev/null 2>&1; th
   HOMEBREW_NO_AUTOREMOVE=1 brew uninstall --cask codex
 fi
 
-npm install --global @openai/codex@latest
+# Upgrading in place can leave the platform binary package (an optional
+# dependency) missing, so remove first and request optional dependencies.
+npm uninstall --global @openai/codex >/dev/null 2>&1 || true
+npm install --global --include=optional @openai/codex@latest
