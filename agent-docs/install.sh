@@ -23,7 +23,6 @@ readonly CODEX_SYSTEM_CONFIG="/etc/codex/config.toml"
 # label|repo_path|skills_relative_dir
 # Each child directory with a SKILL.md is linked unless its name is disabled.
 EXTERNAL_SKILLS=(
-  "simple-english|$HOME/dev/github/AminBlg/SimpleEnglish|skills/simple-english|"
   "bro|$HOME/dev/github/cursor/plugins|pstack/skills/bro|"
   "subspace-room|$HOME/dev/gitlab-master/rlevesque/paseo-subspace|skills/subspace-room|scripts/install.sh"
 )

@@ -36,7 +36,6 @@ skills from its managed skill directories.
 
 Current skills:
 
-- `simple-english`: `/home/rlevesque/dev/github/AminBlg/SimpleEnglish/skills/simple-english`
 - `bro`: `/home/rlevesque/dev/github/cursor/plugins/pstack/skills/bro`
 - `subspace-room`: `/home/rlevesque/dev/gitlab-master/rlevesque/paseo-subspace/skills/subspace-room`.
   Its install command, `scripts/install.sh`, also installs the `subspace-room`
