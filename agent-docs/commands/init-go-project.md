@@ -8,7 +8,7 @@ Initialize a new Go project with hermit tooling and best practices.
 ## Process:
 1. Initialize hermit environment with `hermit init`
 2. Install Go toolchain and development tools
-3. Initialize Go module with github.com/lox/{project-name} pattern
+3. Initialize the Go module, taking the module path from the repository's git remote (ask if there is none)
 4. Create basic project structure
 5. Set up golangci-lint configuration
 6. Create basic Taskfile.yml for common tasks
@@ -25,6 +25,6 @@ Initialize a new Go project with hermit tooling and best practices.
 
 ## Notes:
 - Uses hermit for Go version management
-- Follows github.com/lox/{name} module pattern
+- Takes the module path from the git remote
 - Includes golangci-lint and task by default
 - Creates standard Go project layout

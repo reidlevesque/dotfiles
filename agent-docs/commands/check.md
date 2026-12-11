@@ -6,11 +6,9 @@ Perform comprehensive code quality and security checks.
 
 Run `npm run check` (or project-specific check command) and resolve any resulting errors.
 
-## Important
+## Scope
 
-- DO NOT commit any code during this process
-- DO NOT change version numbers
-- Focus only on fixing issues identified by checks
+Fix only what the checks report. Don't commit or change version numbers during this process.
 
 ## Common Checks Include
 

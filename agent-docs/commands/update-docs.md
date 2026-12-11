@@ -36,7 +36,7 @@ Each generated file MUST start with:
 
 You will:
 
-1. **Analyze the codebase systematically** across 7 key areas (merging development+patterns)
+1. **Analyze the codebase systematically** across the 7 areas below
 2. **Create or update docs** in `docs/*.md` with concrete file references
 3. **Synthesize final documentation** into a minimal, LLM-friendly README.md
 4. **Eliminate all duplication** across files
@@ -52,7 +52,7 @@ For each area, agents should:
 
 ## Specific File Requirements
 
-Issue the following Task calls in parallel:
+Where these areas are independent and the codebase is large enough that each needs many tool calls, give each to a subagent and start them in one message so they run concurrently; for a smaller codebase, write them yourself:
 
 **Project Overview** (`docs/project-overview.md`):
 
@@ -181,8 +181,6 @@ Each agent must:
 
 **Success criteria**: Each file should be a practical reference that helps LLMs quickly understand the codebase and find the right files for specific tasks.
 
-**Special note for development.md**: Merge content from both old development.md and patterns.md (if they exist) into a single comprehensive development guide with implementation patterns.
-
 The coordinating agent must:
 
 1. Wait for all agents to complete
@@ -190,13 +188,12 @@ The coordinating agent must:
 3. Remove any duplication found
 4. Create a minimal, LLM-optimized README.md with key file references
 5. **Update README.md timestamp** with current UTC time
-6. Delete docs/patterns.md if it exists since it's merged into development.md
 
 ## Files Agent Instructions
 
 The Files agent should create a minimal, token-efficient file catalog:
 
-1. **Discover files**: Use Glob and LS to find all source files, configs, and build files
+1. **Discover files**: Find all source files, configs, and build files
 2. **Group by function**: Organize files into logical categories (core, platform, build, tests, config)
 3. **Brief descriptions**: One line per significant file describing its primary purpose
 4. **Key entry points**: Highlight main files, build configs, and important headers

@@ -67,4 +67,4 @@ Comprehensive pull request review from multiple perspectives.
 
 ## Key Principle
 
-**Improvements scheduled for "later" must be addressed NOW!**
+Report improvements the PR defers to "later" as findings to fix in this PR.
