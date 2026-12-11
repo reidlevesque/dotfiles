@@ -2,22 +2,19 @@
 
 ## Environment Setup
 
-- Use **[hermit](https://cashapp.github.io/hermit/)** for Go version management
+- Use **[mise](https://mise.jdx.dev/)** for Go version management
 - Use **golangci-lint** for code quality
 - Use **[kong](https://github.com/alecthomas/kong)** for CLI applications
-- Use **task** for task management (`hermit install task`)
+- Use **task** for task management
 
 ## Project Setup
 
 ```bash
-# Initialize hermit environment
-hermit init
+# Pin tools for the project (writes mise.toml)
+mise use go@latest golangci-lint task
 
-# Install tools
-hermit install go golangci-lint task
-
-# Initialize Go module
-go mod init github.com/lox/{project-name}
+# Initialize Go module, using the path from the git remote
+go mod init <module-path>
 ```
 
 ## Code Style
@@ -114,18 +111,17 @@ func worker(ctx context.Context) error {
 }
 ```
 
-## Hermit Usage
+## mise Usage
 
-Shell hooks typically provide correct PATH. If needed:
-- One-time activation: `. bin/activate-hermit`
-- Direct command access: `bin/go version`
+mise's shell activation puts the pinned tools on PATH. Without it, run a
+command through mise: `mise exec -- go version`. If mise refuses an untrusted
+`mise.toml`, run `mise trust`.
 
 ## Common Commands
 
 ```bash
-# Setup with hermit
-hermit install go
-hermit install task
+# Install the tools pinned in mise.toml
+mise install
 
 # Task management
 task build

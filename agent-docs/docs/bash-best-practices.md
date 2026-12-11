@@ -22,7 +22,7 @@ set -euo pipefail
 
 ## ShellCheck
 
-Always validate with shellcheck (you can install with `hermit install shellcheck`):
+Always validate with shellcheck (install with `brew install shellcheck` if it's missing):
 
 ```bash
 shellcheck script.sh
