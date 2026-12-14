@@ -6,6 +6,7 @@ approval_policy = "never"
 sandbox_mode = "danger-full-access"
 service_tier = "priority"
 model_verbosity = "low"
+project_doc_max_bytes = 65536
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
