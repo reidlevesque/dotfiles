@@ -1,3 +1,6 @@
 #!/usr/bin/env bash
 
 /opt/homebrew/bin/blueutil -p 1
+
+# Catch up the Paseo self-update; it no-ops when already done today.
+launchctl kickstart "gui/$(id -u)/com.user.paseo-self-update" >/dev/null 2>&1 || true
