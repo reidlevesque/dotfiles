@@ -70,6 +70,12 @@ Be direct, flag mistakes, challenge incorrect assumptions, and review critically
 - Unblock waiting Codex review jobs and draft PR CI in Buildkite. Resolve conflicts by rebasing against the default branch. Never create merge commits to resolve conflicts.
 - Prefix PR comments and replies with the lowercase agent name in brackets, such as `[codex]`. Check feedback against code and tests before acting. For valid feedback, fix it, push a focused change, reply, and unblock the Codex review job. For invalid feedback, reply with the reason.
 
+## PR artifacts
+
+- Keep PR descriptions concise and self-contained. Summarise the motivation, changes, risks and verification. For non-trivial GitHub PRs, publish an artifact when it helps reviewers verify behaviour or understand the design.
+- Capture a baseline before implementation when useful. Compare each PR in a stack with its immediate base. Prefer before-and-after demos, bug reproductions, measured results or architecture diagrams. Never fabricate evidence or publish sensitive data.
+- Publish Markdown or self-contained HTML with `gh pr-artifact publish <pr> <file> --name <name> --commit <tested-sha>`. After relevant changes, rerun the checks and republish under the same name. Verify the published content and commit. If the preview is unavailable, include the key evidence in the PR description and proceed.
+
 ## Node operations
 
 Do not suspend, quarantine, reserve, reboot, power-cycle, or otherwise remove Brake nodes from scheduling unless I explicitly ask for that exact operation. If CI appears blocked by a bad node, inspect logs and report the suspected issue.
