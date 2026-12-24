@@ -32,8 +32,30 @@ log() {
   echo "$(date '+%F %T') $*"
 }
 
+# Usage: notify <message> [log file to open on click]
 notify() {
-  osascript -e "display notification \"$1\" with title \"Paseo update\"" >/dev/null 2>&1 || true
+  if command -v terminal-notifier >/dev/null 2>&1; then
+    local args=(-title "Paseo update" -message "$1" -group paseo-self-update)
+    if [[ -n "${2:-}" ]]; then
+      args+=(-open "file://$2")
+    fi
+    terminal-notifier "${args[@]}" >/dev/null 2>&1 || true
+    return
+  fi
+  osascript - "$1" >/dev/null 2>&1 <<'APPLESCRIPT' || true
+on run argv
+  display notification (item 1 of argv) with title "Paseo update"
+end run
+APPLESCRIPT
+}
+
+# Prints the first error line of an install log, trimmed for a notification.
+failure_reason() {
+  local line
+  line="$(grep -m1 -E '\*\*ERROR\*\*|npm error|[Ee]rror:' "$1" ||
+    grep -v '^[[:space:]]*$' "$1" | tail -1 || true)"
+  line="$(sed -E 's/^[[:space:]]+//; s/\*\*ERROR\*\* //' <<<"$line")"
+  echo "${line:0:160}"
 }
 
 mark_checked() {
@@ -127,19 +149,40 @@ fi
 git -C "$src_dir" checkout --quiet --force -B "$branch" "origin/$branch"
 git -C "$src_dir" clean --quiet -fd
 
-install_log="$state_dir/last-install.log"
+log_dir="$state_dir/logs"
+mkdir -p "$log_dir"
+install_log="$log_dir/install-$(date +%Y%m%d-%H%M%S)-${target_sha:0:9}.log"
+: >"$install_log"
+ln -sfn "$install_log" "$state_dir/last-install.log"
+# Keep the ten newest run logs. The names contain no spaces.
+# shellcheck disable=SC2012
+ls -1t "$log_dir"/install-*.log | tail -n +11 | xargs rm -f --
 log "Installing ${target_sha:0:9}; log: $install_log"
-cd "$src_dir"
-mise trust --quiet "$src_dir/.mise.toml"
-if mise run install:macos >"$install_log" 2>&1; then
+
+# set -e does not apply inside a function called as an if condition, so each
+# step returns on failure.
+install() {
+  cd "$src_dir" || return
+  mise trust --quiet "$src_dir/.mise.toml" || return
+  # postinstall-patches deletes a package whose patch no longer applies and
+  # asks for another npm install, which reinstalls it clean and patches it.
+  if ! mise run deps; then
+    echo "> npm install failed; retrying once"
+    mise run deps || return
+  fi
+  mise run install:macos
+}
+
+if install >"$install_log" 2>&1; then
   echo "$target_sha" >"$state_dir/installed-sha"
   mark_checked
   log "Installed ${target_sha:0:9}"
-  notify "Installed ${target_sha:0:9}."
+  notify "Installed ${target_sha:0:9}." "$install_log"
 else
   # One attempt per day, so a broken build does not reinstall on every wake.
   mark_checked
-  log "Install failed; see $install_log"
-  notify "Install of ${target_sha:0:9} failed. See $install_log"
+  reason="$(failure_reason "$install_log")"
+  log "Install failed: $reason"
+  notify "Install of ${target_sha:0:9} failed: $reason" "$install_log"
   exit 1
 fi
