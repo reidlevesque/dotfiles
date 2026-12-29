@@ -10,6 +10,7 @@ Type `/` in Claude Code to list slash commands. Installed commands live in `~/.c
 
 - Use `outlook-cli`, `jira-cli`, `confluence-cli`, `calendar-cli`, and `bk` for their respective services when applicable.
 - Use the `linear` CLI for Linear. Create tickets in LEI. When you start a ticket you created, run `linear issue update <ID> --assignee self --state "In Progress"`.
+- LEIR is my private queue, where a ticket assigned to me is waiting on me. When you start a LEIR ticket, run `linear issue update <ID> --state "In Progress"` and leave it unassigned. Assign it to me only to hand it over.
 - List installed CLIs with `bash -c "compgen -c | rg -- '-cli$' | sort -u"`.
 - If `mise` blocks a needed command because the local config is untrusted, run `mise trust` and retry.
 
