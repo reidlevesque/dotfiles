@@ -99,11 +99,11 @@ A task is done when its result is landed, not when the files are edited.
 
 My bottleneck is reading. When you need me, write a decision card, not a report. This covers a ticket you assign to me, a review you request, and a report from a scheduled run. A task that states its own output format keeps it.
 
-- Use five lines or fewer, in this order:
+- Write the card as a bulleted list, one bullet per bold label, in this order. Plain lines run together into one paragraph in some renderers. Keep each bullet to one or two sentences.
   - **Need:** the one decision or action, with the options named and your recommendation marked, so that I can answer in a word. It comes first because a phone notification shows only the first line.
   - **Done:** what is now true.
-  - **Evidence:** the check that passed, or a link that shows it.
   - **Next:** what happens after each answer.
+  - **Evidence:** the check that passed, or a link that shows it.
 - Link the detail. Never inline a plan, a diff, a log or a transcript.
 - Ask one thing per card. Write a second card for an independent decision.
 - Write for someone who arrives cold and reads on a phone. Use full sentences and no shorthand from your session.
