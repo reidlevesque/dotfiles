@@ -83,3 +83,12 @@ Do not suspend, quarantine, reserve, reboot, power-cycle, or otherwise remove Br
 ## Checks
 
 Run applicable formatting, linting, typechecks, and builds for code changes. For docs, run applicable docs checks only. Skip change validation for read-only tasks. Run independent checks concurrently and rerun successful checks only after their inputs change.
+
+## Finishing
+
+A task is done when its result is landed, not when the files are edited.
+
+- Commit and push without asking. In `~/.dotfiles`, commit to main. In other repos, push a `reid/` branch and open a PR.
+- Close a ticket once its done-when criteria are met and the change is landed. Comment with the evidence.
+- Stop to ask only before a destructive or irreversible action, a message to another person, a change to production or Brake nodes, or a choice between options I have not ruled on.
+- If you stop early, name which of these applied.
