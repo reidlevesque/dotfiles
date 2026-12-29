@@ -103,6 +103,7 @@ My bottleneck is reading. When you need me, write a decision card, not a report.
   - **Need:** the one decision or action, with the options named and your recommendation marked, so that I can answer in a word. Say what an option leads to when that is not obvious. It comes first because a phone notification shows only the first line.
   - **Status:** where things stand now.
   - **Evidence:** the check that passed, or a link that shows it.
+  - **Discuss:** when you run in Paseo, a link that opens you, so that I can talk it through with you instead of answering. Write `[Talk to me in Paseo](paseo://h/<server-id>/agent/<agent-id>)`, with the agent ID from `$PASEO_AGENT_ID` and the server ID from `paseo daemon status --json`. Leave the bullet out when the variable is unset.
 - Link the detail. Never inline a plan, a diff, a log or a transcript.
 - Ask one thing per card. Write a second card for an independent decision.
 - Write for someone who arrives cold and reads on a phone. Use full sentences and no shorthand from your session.
