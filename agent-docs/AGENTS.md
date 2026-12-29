@@ -109,3 +109,4 @@ My bottleneck is reading. When you need me, write a decision card, not a report.
 - Raise a problem once. When a card for it is already open, add to that card only if something changed.
 - When you need nothing from me, write no card. Close the ticket with one line of evidence.
 - On a LEIR ticket, post the card as a comment, set the ticket to Todo and assign it to me. I answer and unassign myself, which releases the ticket again.
+- Then set a reminder on that ticket for one minute ahead. You act with my Linear key, and Linear does not notify me of my own actions, so the reminder is what reaches my phone. Run `linear api 'mutation($id:String!,$at:DateTime!){issueReminder(id:$id,reminderAt:$at){success}}' --variable id=<ID> --variable at=<time>`, with the time in UTC as ISO 8601.
