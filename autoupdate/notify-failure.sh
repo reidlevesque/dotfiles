@@ -1,6 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
+# On a host that runs the Automation watch, failures go to the Linear queue:
+# the watch reads this unit's result every morning. Sending a Slack DM as well
+# would report one failure in two places.
+if [[ -x "$HOME/dev/schedules/automations/automations.py" ]]; then
+  echo "The Automation watch reports this failure; no Slack DM sent."
+  exit 0
+fi
+
 recipient="${DOTFILES_SLACK_USER:-$(id -un)}"
 host="$(hostname -s)"
 status="$(systemctl --user show dotfiles-update.service \
