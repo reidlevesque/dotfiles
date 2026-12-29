@@ -91,5 +91,22 @@ A task is done when its result is landed, not when the files are edited.
 
 - Commit and push without asking. In `~/.dotfiles`, commit to main. In other repos, push a `reid/` branch and open a PR.
 - Close a ticket once its done-when criteria are met and the change is landed. Comment with the evidence.
+- When you write a ticket, end its done-when with where the change lands.
 - Stop to ask only before a destructive or irreversible action, a message to another person, a change to production or Brake nodes, or a choice between options I have not ruled on.
 - If you stop early, name which of these applied.
+
+## Handing work to me
+
+My bottleneck is reading. When you need me, write a decision card, not a report. This covers a ticket you assign to me, a review you request, and a report from a scheduled run. A task that states its own output format keeps it.
+
+- Use five lines or fewer, in this order:
+  - **Need:** the one decision or action, with the options named and your recommendation marked, so that I can answer in a word. It comes first because a phone notification shows only the first line.
+  - **Done:** what is now true.
+  - **Evidence:** the check that passed, or a link that shows it.
+  - **Next:** what happens after each answer.
+- Link the detail. Never inline a plan, a diff, a log or a transcript.
+- Ask one thing per card. Write a second card for an independent decision.
+- Write for someone who arrives cold and reads on a phone. Use full sentences and no shorthand from your session.
+- Raise a problem once. When a card for it is already open, add to that card only if something changed.
+- When you need nothing from me, write no card. Close the ticket with one line of evidence.
+- On a LEIR ticket, post the card as a comment, set the ticket to Todo and assign it to me. I answer and unassign myself, which releases the ticket again.
