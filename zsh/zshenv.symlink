@@ -1,0 +1,11 @@
+# Read by every zsh, including the non-interactive shells that agents and
+# scheduled jobs run commands in. Those shells never read ~/.zshrc, so anything
+# they need must be set here. Keep this file fast and silent: it runs for every
+# script and every `zsh -c`.
+
+# The linear CLI authenticates with LINEAR_API_KEY. Interactive shells get it
+# from shell/secrets.sh, which loads everything in ~/.secrets. Only this one key
+# is loaded here, so that other secrets stay out of non-interactive shells.
+if [[ -z "${LINEAR_API_KEY:-}" && -r "$HOME/.secrets/linear.sh" ]]; then
+  source "$HOME/.secrets/linear.sh"
+fi
