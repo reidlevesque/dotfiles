@@ -24,6 +24,10 @@ Choose the first available route that covers the data:
 
 `slack-cli` and MaaS Slack MCP share NVIDIA-wide limits of 20 searches and 50 message or thread reads per minute. On HTTP 429, wait for `retry-after` (30 seconds for search, 10 for reads), retry once, then stop that route and report the gap if it fails again. Report 429 as Slack's shared quota through ECI. Support is #maas-support (C07UFJPHJUU), tracked in NVBug 6941982.
 
+To open a Slack image or attachment, run `slackx file get <message link, file link or file ID>`, then read the local path it prints. The Claude connector and `slack-cli` show at most a file's name. If `slackx` is missing, run `~/.dotfiles/slackx/install.sh`.
+
+`slackx post` and `slackx file upload` send as me. Without a terminal they print a preview and a `--confirm` code. Pass the code only after I approve that exact preview in this conversation. An unattended agent never passes it.
+
 ## Subspace rooms
 
 For a crew, swarm, or Subspace request, use the `subspace-room` skill and CLI. See `~/dev/gitlab-master/rlevesque/paseo-subspace/docs/operations.md`.
