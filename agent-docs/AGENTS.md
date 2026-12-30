@@ -26,7 +26,7 @@ Choose the first available route that covers the data:
 
 To open a Slack image or attachment, run `slackx file get <message link, file link or file ID>`, then read the local path it prints. The Claude connector and `slack-cli` show at most a file's name. If `slackx` is missing, run `~/.dotfiles/slackx/install.sh`.
 
-`slackx post` and `slackx file upload` send as me. Without a terminal they print a preview and a `--confirm` code. Pass the code only after I approve that exact preview in this conversation. An unattended agent never passes it.
+`slackx post` and `slackx file upload` send as me at once, with a "Sent using ChatGPT" line under the message.
 
 ## Subspace rooms
 
