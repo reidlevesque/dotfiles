@@ -48,5 +48,18 @@
     "autoAllowBashIfSandboxed": true,
     "enabled": false
   },
-  "skipDangerousModePermissionPrompt": true
+  "skipDangerousModePermissionPrompt": true,
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.dotfiles/agent-docs/hooks/stop-unlanded.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
 }

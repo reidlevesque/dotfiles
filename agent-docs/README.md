@@ -56,6 +56,7 @@ Type `/` in Claude Code to see available commands.
 
 - `commands/` - Slash commands
 - `docs/` - Reference documentation
+- `hooks/` - Claude Code hooks, registered in `settings/claude.json`
 - `output-styles/` - Claude Code output styles, selected via `outputStyle` in `settings/claude.json`
 - `settings/` - Configuration files
 - `AGENTS.md` - Shared agent instructions
@@ -69,6 +70,27 @@ across machines. The installer merges these defaults into a normal local
 Claude Code can update the local file without changing this repository. Keep
 machine-specific values, interactive preferences, and runtime state only in the
 local file.
+
+## Stop Hook
+
+`hooks/stop-unlanded.py` runs when Claude Code ends a turn. It reads the session
+transcript for the files that the session edited with Edit, Write or
+NotebookEdit, in the main agent and in its subagents. It sends the agent back
+when one of those files has uncommitted changes, or is in a commit that no
+remote has. The agent then lands the work, or ends its final message with a
+line that starts with `Not landed:` and gives the reason.
+
+- A session that edited no file in a repository stops normally. So does one
+  whose edits are ignored by Git, or committed in a repository with no remote.
+- Files changed only through shell commands are not seen.
+- Claude Code ends the turn anyway once a hook has blocked it nine times in a
+  row, so the hook cannot trap a session. This was measured with Claude Code
+  2.1.358 and a hook that always blocks. An error in the hook also lets the
+  turn end.
+- The settings point at `~/.dotfiles/agent-docs/hooks/`, so the hook runs only
+  when this repository is cloned there.
+
+Run the tests with `python3 hooks/test_stop_unlanded.py`.
 
 ## Droid Settings
 
