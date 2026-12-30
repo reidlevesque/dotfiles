@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Claude Code Stop hook: send the agent back while its edits are not landed.
+"""Stop hook: send the agent back while its edits are not landed.
 
-The hook reads the session transcript for the files that the session edited
-with Edit, Write or NotebookEdit, in the main agent and in its subagents. It
-blocks the stop when one of those files has uncommitted changes, or is in a
-commit that no remote has. The agent passes the check by landing the work, or
-by ending its final message with a line that starts with "Not landed:" and
-gives the reason.
+The hook reads the session transcript for the files that the session edited,
+in the main agent and in its subagents. It blocks the stop when one of those
+files has uncommitted changes, or is in a commit that no remote has. The agent
+passes the check by landing the work, or by ending its final message with a
+line that starts with "Not landed:" and gives the reason.
+
+Claude Code runs the hook with no argument, and the edits are its Edit, Write
+and NotebookEdit calls. Codex runs it with `--codex`, and the edits are its
+file changes, which apply_patch makes. Codex puts no limit on how often a hook
+blocks one turn, so with `--codex` the hook stops blocking after
+CODEX_MAX_BLOCKS blocks in a turn.
 
 Files changed only through shell commands are not seen. Any error lets the
 agent stop: a broken check must not trap a session.
@@ -23,6 +28,8 @@ import sys
 
 EDIT_TOOLS = {"Edit", "Write", "NotebookEdit"}
 REASON_LINE = re.compile(r"(?im)^[\s>*_#-]*not landed[*_]*\s*:[*_]*\s*\S")
+REASON_HEAD = "Files that this session edited are not landed:"
+CODEX_MAX_BLOCKS = 3
 GIT_TIMEOUT_SECONDS = 10
 MAX_LISTED = 5
 
@@ -67,6 +74,75 @@ def edited_files(transcript_path: str) -> set[str]:
                     os.path.realpath(os.path.join(cwd, os.path.expanduser(target)))
                 )
     return files
+
+
+def codex_items(path: str):
+    """Yield each completed item in a Codex transcript file with its turn."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            for line in handle:
+                if '"item_completed"' not in line:
+                    continue
+                try:
+                    payload = json.loads(line)["payload"]
+                    item = payload["item"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                if isinstance(item, dict) and payload.get("type") == "item_completed":
+                    yield item, payload.get("turn_id")
+    except OSError:
+        return
+
+
+def codex_transcripts(transcript_path: str) -> list[str]:
+    """Return a Codex transcript and the transcripts of the subagents under it."""
+    # Transcripts are sessions/<year>/<month>/<day>/rollout-<time>-<thread>.jsonl.
+    sessions = os.path.dirname(
+        os.path.dirname(os.path.dirname(os.path.dirname(transcript_path)))
+    )
+    paths = [transcript_path]
+    for path in paths:
+        for item, _ in codex_items(path):
+            thread = item.get("agent_thread_id")
+            if item.get("type") != "SubAgentActivity" or not isinstance(thread, str):
+                continue
+            pattern = os.path.join(
+                sessions, "*", "*", "*", f"rollout-*-{glob.escape(thread)}.jsonl"
+            )
+            paths += [found for found in glob.glob(pattern) if found not in paths]
+    return paths
+
+
+def codex_edited_files(transcript_path: str, cwd: str) -> set[str]:
+    """Return the real paths of the files that a Codex session's file changes wrote."""
+    files: set[str] = set()
+    for path in codex_transcripts(transcript_path):
+        for item, _ in codex_items(path):
+            changes = item.get("changes")
+            if item.get("type") != "FileChange" or not isinstance(changes, dict):
+                continue
+            for target, change in changes.items():
+                moved_to = change.get("move_path") if isinstance(change, dict) else None
+                for name in (target, moved_to):
+                    if isinstance(name, str) and name:
+                        files.add(os.path.realpath(os.path.join(cwd, name)))
+    return files
+
+
+def codex_blocks(transcript_path: str, turn_id: object) -> int:
+    """Count how often this hook has already blocked a Codex turn."""
+    blocks = 0
+    for item, turn in codex_items(transcript_path):
+        if item.get("type") != "HookPrompt" or turn != turn_id:
+            continue
+        fragments = item.get("fragments")
+        if isinstance(fragments, list) and any(
+            isinstance(fragment, dict)
+            and str(fragment.get("text", "")).startswith(REASON_HEAD)
+            for fragment in fragments
+        ):
+            blocks += 1
+    return blocks
 
 
 def git(directory: str, *args: str) -> str | None:
@@ -153,12 +229,23 @@ def main() -> int:
         return 0
     if REASON_LINE.search(payload.get("last_assistant_message") or ""):
         return 0
-    findings = unlanded(edited_files(os.path.expanduser(transcript_path)))
+    transcript_path = os.path.expanduser(transcript_path)
+    if "--codex" in sys.argv[1:]:
+        if payload.get("stop_hook_active"):
+            # The turn goes on because a Stop hook blocked it. When the count
+            # finds no block of this hook, it cannot be relied on to end them.
+            blocks = codex_blocks(transcript_path, payload.get("turn_id"))
+            if not 0 < blocks < CODEX_MAX_BLOCKS:
+                return 0
+        files = codex_edited_files(transcript_path, payload.get("cwd") or os.getcwd())
+    else:
+        files = edited_files(transcript_path)
+    findings = unlanded(files)
     if not findings:
         return 0
     reason = "\n".join(
         [
-            "Files that this session edited are not landed:",
+            REASON_HEAD,
             *findings,
             (
                 "Commit and push them now, as your instructions on finishing say. "

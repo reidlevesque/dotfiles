@@ -73,22 +73,37 @@ local file.
 
 ## Stop Hook
 
-`hooks/stop-unlanded.py` runs when Claude Code ends a turn. It reads the session
-transcript for the files that the session edited with Edit, Write or
-NotebookEdit, in the main agent and in its subagents. It sends the agent back
-when one of those files has uncommitted changes, or is in a commit that no
-remote has. The agent then lands the work, or ends its final message with a
-line that starts with `Not landed:` and gives the reason.
+`hooks/stop-unlanded.py` runs when Claude Code or Codex ends a turn. It reads
+the session transcript for the files that the session edited, in the main agent
+and in its subagents. It sends the agent back when one of those files has
+uncommitted changes, or is in a commit that no remote has. The agent then lands
+the work, or ends its final message with a line that starts with `Not landed:`
+and gives the reason.
 
 - A session that edited no file in a repository stops normally. So does one
   whose edits are ignored by Git, or committed in a repository with no remote.
-- Files changed only through shell commands are not seen.
-- Claude Code ends the turn anyway once a hook has blocked it nine times in a
-  row, so the hook cannot trap a session. This was measured with Claude Code
-  2.1.358 and a hook that always blocks. An error in the hook also lets the
-  turn end.
+- The edits are the Edit, Write and NotebookEdit calls in Claude Code, and the
+  file changes that `apply_patch` makes in Codex. Files changed only through
+  shell commands are not seen.
+- An error in the hook lets the turn end.
 - The settings point at `~/.dotfiles/agent-docs/hooks/`, so the hook runs only
   when this repository is cloned there.
+
+The hook cannot trap a session in either tool:
+
+- Claude Code ends the turn anyway once a hook has blocked it nine times in a
+  row. This was measured with Claude Code 2.1.358 and a hook that always
+  blocks.
+- Codex has no such limit. With Codex 0.180.0, a hook that always blocks kept
+  one turn going 176 times, until the run was stopped. So `settings/codex.toml`
+  runs the hook with `--codex`, and the hook then blocks a turn at most three
+  times and lets it end after that.
+
+Codex runs a hook only after it is trusted, and it skips an untrusted hook
+without a message. Hooks in the system configuration are trusted by policy.
+`settings/codex.toml` is the system configuration, so the hook runs in
+unattended `codex exec` sessions with no trust step. The same lines in
+`~/.codex/config.toml` would need a review with `/hooks` first.
 
 Run the tests with `python3 hooks/test_stop_unlanded.py`.
 

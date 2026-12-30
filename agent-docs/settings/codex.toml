@@ -16,3 +16,12 @@ goals = true
 
 [tool_suggest]
 disabled_tools = [{ type = "connector", id = "asdk_app_69a089a326dc8191b32a3f2553f5be2c" }]
+
+# Send the agent back while files that it edited are not landed. See the Stop
+# Hook section of agent-docs/README.md.
+[[hooks.Stop]]
+
+[[hooks.Stop.hooks]]
+type = "command"
+command = '"$HOME/.dotfiles/agent-docs/hooks/stop-unlanded.py" --codex'
+timeout = 30
