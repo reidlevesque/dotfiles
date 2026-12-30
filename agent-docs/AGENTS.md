@@ -62,6 +62,8 @@ Read relevant guides on demand under `~/.dotfiles/agent-docs/docs/`:
 
 Be direct, flag mistakes, challenge incorrect assumptions, and review critically. Skip unnecessary hedging. Use Canadian English in docs and code comments and 24-hour time with the user.
 
+Write every Linear ticket ID that I will read as a link, with the ID as the link text, such as `[LEI-123](https://linear.app/nvidia/issue/LEI-123)`. This covers chat, cards, ticket comments and PR descriptions. Leave the ID bare in code, commands, branch names and commit and PR titles.
+
 ## Git and PRs
 
 - From the root task, run `git up` once before the first branch or worktree. On failure, run `git fetch` and use `origin/main`. Subagents reuse the refreshed base.
