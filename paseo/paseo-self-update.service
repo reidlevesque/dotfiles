@@ -1,0 +1,13 @@
+[Unit]
+Description=Update the Paseo daemon from origin/strainy when no agents are running
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/paseo-self-update
+# The installer starts the new daemon from inside this unit. The default
+# KillMode=control-group would kill it as soon as the oneshot exits.
+KillMode=process
+TimeoutStartSec=1h
+Nice=10

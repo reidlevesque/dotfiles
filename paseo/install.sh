@@ -43,6 +43,35 @@ install_self_update_agent() {
   echo "Loaded LaunchAgent $label"
 }
 
-if [[ "$(uname)" == Darwin ]]; then
-  install_self_update_agent
-fi
+# The Linux updater is self-update-linux.sh, run by a systemd user timer. The
+# links keep the installed files identical to the tracked ones.
+install_self_update_timer() {
+  local unit_dir="$HOME/.config/systemd/user"
+  local unit
+
+  if ! command -v systemctl >/dev/null 2>&1; then
+    echo "Skipping Paseo self-update: systemctl is not available." >&2
+    return
+  fi
+
+  # The updater replaces an installed daemon and cannot install the first one.
+  if ! command -v paseo >/dev/null 2>&1; then
+    echo "Skipping Paseo self-update: paseo is not installed." >&2
+    return
+  fi
+
+  mkdir -p "$HOME/.local/bin" "$unit_dir"
+  ln -sfnv "$SCRIPT_DIR/self-update-linux.sh" "$HOME/.local/bin/paseo-self-update"
+  for unit in paseo-self-update.service paseo-self-update.timer; do
+    ln -sfnv "$SCRIPT_DIR/$unit" "$unit_dir/$unit"
+  done
+
+  # This starts the timer and not the service, so no update runs now.
+  systemctl --user daemon-reload
+  systemctl --user enable --now paseo-self-update.timer
+}
+
+case "$(uname)" in
+  Linux) install_self_update_timer ;;
+  Darwin) install_self_update_agent ;;
+esac
