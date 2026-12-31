@@ -42,7 +42,8 @@ The installation process:
 The `autoupdate` topic runs `git pull --no-rebase --ff-only` and then
 `./install.sh` once a day.
 
-- Linux: a systemd user timer. Check it with
+- Linux: a systemd user timer that runs at 01:10 America/New_York, shortly
+  before the Paseo updater's window. Check it with
   `journalctl --user -u dotfiles-update`. A failed run triggers
   `dotfiles-update-notify.service`, which sends a DM through `slack --user`
   to the current Unix username. The `slack` command must be installed and

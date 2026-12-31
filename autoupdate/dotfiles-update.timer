@@ -2,8 +2,10 @@
 Description=Update dotfiles daily
 
 [Timer]
-OnCalendar=daily
-RandomizedDelaySec=30m
+# Shortly before the Paseo updater's window opens at 01:30. An upgrade of node
+# breaks the running daemon until that updater restarts it.
+OnCalendar=*-*-* 01:10:00 America/New_York
+RandomizedDelaySec=5m
 Persistent=true
 
 [Install]
