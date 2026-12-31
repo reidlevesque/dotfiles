@@ -82,6 +82,7 @@ Write every Linear ticket ID that I will read as a link, with the ID as the link
 - Keep PR descriptions concise and self-contained. Summarise the motivation, changes, risks and verification. For non-trivial GitHub PRs, publish an artifact when it helps reviewers verify behaviour or understand the design.
 - Capture a baseline before implementation when useful. Compare each PR in a stack with its immediate base. Prefer before-and-after demos, bug reproductions, measured results or architecture diagrams. Never fabricate evidence or publish sensitive data.
 - Publish Markdown or self-contained HTML with `gh pr-artifact publish <pr> <file> --name <name> --commit <tested-sha>`. After relevant changes, rerun the checks and republish under the same name. Verify the published content and commit. If the preview is unavailable, include the key evidence in the PR description and proceed.
+- After a rebase or any other force-push, move each artifact to the new head, because GitHub cannot load an artifact whose commit has left the PR. If the tested content is unchanged, run `gh pr-artifact edit <pr> <id> --commit <new-head>`. If it changed, rerun the checks and republish under the same name.
 
 ## Node operations
 
